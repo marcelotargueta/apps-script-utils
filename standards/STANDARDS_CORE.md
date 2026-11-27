@@ -439,6 +439,8 @@ designa seção do artefato; `Seção N`, deste Standard.
    template, no handoff e só no handoff. Nunca editada por cima da anterior.
 5. A fonte é o estado real (o que o código tem e o que foi aprovado), nunca o relato da sessão.
 6. Cada handoff é um commit (Seção 14).
+7. **Trabalho autônomo:** o fechamento de cada módulo é um handoff, e a aprovação do plano (§6)
+   pelo desenvolvedor vale para as atualizações da parte volátil até o fim do plano.
 
 ### 12.4 Forma da parte volátil
 
