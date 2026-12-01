@@ -21,8 +21,13 @@ Seção 9 (perfis de projeto). A proposta segue as duas como estão.
 ## 2. Proposta
 
 1. Sem descrição, peça uma e pare.
-2. Leia `${CLAUDE_PROJECT_DIR}/montador/montador.config.json` e liste as pastas do `destination`.
-   Se a descrição for de um sistema que já tem pasta ali, proponha a mesma Área e o mesmo Nome.
+2. Leia `${CLAUDE_PROJECT_DIR}/montador/montador.config.json` e liste só os nomes das pastas do
+   `destination`, sem abrir nenhuma. Se a descrição for de um sistema que já tem pasta ali,
+   proponha a mesma Área e o mesmo Nome.
+
+   > porquê: o nome basta para reconhecer o sistema; o conteúdo de outro projeto traz decisões que
+   > não foram tomadas para este.
+
 3. Se a descrição não disser quem encomenda o trabalho, ou não responder às duas perguntas do
    perfil, pergunte antes de propor, uma pergunta por vez.
 4. Proponha uma identidade só, nesta tabela:
@@ -60,5 +65,4 @@ node "${CLAUDE_PROJECT_DIR}/montador/montador.js" <Área> <Nome> <Papel> <Perfil
 
 > porquê: o script é o único caminho que garante que todo projeto nasce igual ao template.
 
-A skill termina com a pasta criada. Resolver os `PROJECT:`, ligar o projeto ao GAS e escrever
-código de domínio é trabalho do projeto, fora desta skill.
+A skill termina com a pasta criada. A construção segue com `/construir <nome de máquina>`.
