@@ -547,7 +547,7 @@ recebe copiados, nunca reescritos. Cada template é de uma de duas categorias:
 Mudança em template é decisão do desenvolvedor e se faz no template, nunca só no projeto.
 
 Pasta que nasce vazia leva `.gitkeep`, que não segue o padrão `<Prefix>_<Name>` (Seção 3) nem
-leva cabeçalho (Seção 6.5).
+leva cabeçalho (Seção 6.5). O `.gitkeep` sai no commit em que a pasta recebe o primeiro arquivo.
 
 Cada ponto de um template que cabe ao projeto resolver leva um comentário que começa pela
 palavra-chave `PROJECT:`, em maiúsculas, seguida do que o projeto põe ali, em inglês. O comentário
