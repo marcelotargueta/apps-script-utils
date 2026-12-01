@@ -1,10 +1,13 @@
 {
   "permissions": {
+    "defaultMode": "default",
+    "disableAutoMode": "disable",
     "allow": [
       "Bash(node construir/modulo.js build *)",
       "Bash(node construir/modulo.js fecha *)",
       "Bash(node construir/modulo.js retoma *)"
     ],
     "deny": ["Bash(git push *)", "Bash(clasp *)", "Bash(npx clasp *)"]
-  }
+  },
+  "autoMemoryEnabled": false
 }
