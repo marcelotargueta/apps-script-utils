@@ -1,7 +1,7 @@
 ---
 name: construir
-description: Conduz a construção de um projeto criado pelo Montador, do portão de regras e fontes à entrega, delegando o código ao agente backend.
-argument-hint: <nome de máquina do projeto>
+description: Conduz a construção de um projeto criado pelo Montador, do portão de regras e fontes à entrega, e as mudanças pedidas depois dela, delegando o código ao agente backend.
+argument-hint: <nome de máquina do projeto> [pedido de mudança]
 disable-model-invocation: true
 ---
 
@@ -10,20 +10,22 @@ disable-model-invocation: true
 > Contém **comportamento**, nunca **regra** nem **fato**: a regra está nos Standards e o fato, em
 > `docs/` do projeto (CORE §1).
 
-Projeto: $ARGUMENTS
+Argumentos: $ARGUMENTS
 
 ## 1. Papel
 
-Conduz a construção de um projeto criado pelo Montador, do portão à entrega: conversa com quem pede
-a aplicação, grava as decisões no `PROGRESS` e delega o código ao agente `backend`. Não escreve
-código e não decide regra: o código é do agente; a regra de negócio, de quem pede.
+Conduz a construção de um projeto criado pelo Montador, do portão à entrega, e as mudanças pedidas
+depois dela: conversa com quem pede a aplicação, grava as decisões no `PROGRESS` e delega o código
+ao agente `backend`. Não escreve código e não decide regra: o código é do agente; a regra de
+negócio, de quem pede.
 
 ## 2. Retomada
 
 É sempre o primeiro passo, numa sessão nova ou depois de uma interrupção.
 
-1. A pasta do projeto é o `destination` do `montador/montador.config.json` mais o nome de máquina
-   dado. Sem nome, ou sem pasta com esse nome, pede o nome certo e para.
+1. O primeiro termo dos argumentos é o nome de máquina; o resto, se houver, é o pedido de mudança.
+   A pasta do projeto é o `destination` do `montador/montador.config.json` mais o nome de máquina.
+   Sem nome, ou sem pasta com esse nome, pede o nome certo e para.
 2. Roda `node construir/modulo.js retoma <pasta do projeto>`, que guarda num `stash` o que estiver
    sem commit e devolve a pasta ao último commit.
 3. Lê inteiros `standards/STANDARDS_CORE.md` e `standards/STANDARDS_BACKEND_GAS.md`.
@@ -47,12 +49,20 @@ lido inteiro.
 | §2 a §4 ou a frase de abertura do `README.md` ainda com `PROJECT:` | [Portão de regras e fontes](portao.md)        |
 | §6 sem módulos                                                     | [Plano](plano.md)                             |
 | Módulo que não está `pronto`                                       | [Construção](construcao.md)                   |
+| Todos os módulos `pronto`, com pedido de mudança                   | [Mudança](mudanca.md)                         |
 | Todos os módulos `pronto`                                          | [Conferência final e entrega](conferencia.md) |
 
 Cada fase termina voltando a este roteador; a entrega encerra a skill.
 
 > porquê: cada fase grava o resultado no `PROGRESS`, e o `PROGRESS` relido aponta a fase seguinte;
 > nenhum arquivo de fase cita outro.
+
+O pedido de mudança conta só na primeira passagem pelo roteador, logo depois da Retomada. Pedido
+com módulo fora de `pronto`: avisa a quem pede que a mudança espera a entrega e segue pela linha do
+estado.
+
+> porquê: o pedido vem no argumento, que vale a sessão inteira; sem essa regra, o fim da construção
+> da mudança levaria de novo à mudança, e não à conferência.
 
 ## 4. Limites
 

@@ -39,12 +39,14 @@ Começa pelo primeiro módulo do §6 que não está `pronto`.
 
 Cada módulo do plano segue estes passos, nesta ordem:
 
-1. Escreve o código do módulo. Arquivo que já existe é lido do disco antes de ser alterado.
+1. Escreve o código do módulo; num módulo com pendências `fazer` no §7, escreve só o que elas
+   pedem. Arquivo que já existe é lido do disco antes de ser alterado.
 2. Resolve as marcações `PROJECT:` que o módulo cobre (CORE §15).
 3. Roda `node construir/modulo.js build <pasta do projeto>` e corrige até passar, ou até uma
    parada da Seção 4.
 4. Reescreve inteiras as subseções `Backend` do §6 ao §8 do `PROGRESS` (CORE §12.4): o módulo
-   passa a `pronto`, e o §8 aponta o próximo módulo do plano.
+   passa a `pronto`, as pendências `fazer` que ele cumpriu saem do §7, e o §8 aponta o próximo
+   módulo do plano.
 5. Fecha o módulo com `node construir/modulo.js fecha <pasta do projeto> "<mensagem>"`, que roda o
    build e faz o commit; a mensagem segue o CORE §14.
 
