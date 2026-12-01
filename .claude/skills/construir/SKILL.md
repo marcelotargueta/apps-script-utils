@@ -34,8 +34,13 @@ código e não decide regra: o código é do agente; a regra de negócio, de que
 
 ## 3. Roteador
 
-Lê o `docs/PROGRESS.md`, escolhe a primeira linha da tabela que descreve o projeto e segue pelo
-arquivo da fase, lido inteiro.
+Lê o `docs/PROGRESS.md` e confere a forma dele: as oito seções do CORE §12.1, com a numeração e a
+ordem de lá; o §6 ao §8 divididos na subseção `Backend` (CORE §12.4); o §6 na tabela
+`Módulo | Estado`, só com os três estados do CORE §12.4. Fora da forma, para e relata a quem pede o
+que está fora.
+
+Na forma, escolhe a primeira linha da tabela que descreve o projeto e segue pelo arquivo da fase,
+lido inteiro.
 
 | Estado do projeto                                                  | Fase                                          |
 | ------------------------------------------------------------------ | --------------------------------------------- |
