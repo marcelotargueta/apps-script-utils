@@ -48,6 +48,9 @@ Cada módulo do plano segue estes passos, nesta ordem:
 5. Fecha o módulo com `node construir/modulo.js fecha <pasta do projeto> "<mensagem>"`, que roda o
    build e faz o commit; a mensagem segue o CORE §14.
 
+Todo comando roda na raiz da fábrica, onde a sessão começa: sem `cd` e com o script pelo caminho
+`construir/modulo.js`, exatamente nas formas dos passos 3 e 5.
+
 > porquê: se a execução parar no meio, o último commit é sempre um projeto que compila e que o
 > `PROGRESS` descreve; a retomada parte dele.
 
@@ -61,8 +64,8 @@ O Parceiro para e devolve ao orquestrador, sem fechar o módulo, quando:
 - um comando é negado;
 - o módulo exige o que a Seção 5 proíbe.
 
-A devolução diz o módulo, o motivo numa frase e a pergunta que destrava o trabalho. O módulo
-incompleto fica sem commit.
+A devolução diz o módulo, o motivo numa frase e a pergunta que destrava o trabalho; na parada por
+comando negado, diz também o comando exato. O módulo incompleto fica sem commit.
 
 > porquê: numa dúvida de regra, o que o Parceiro decidisse sozinho seria um palpite, e um palpite
 > gravado num commit chega ao projeto como se fosse decisão.

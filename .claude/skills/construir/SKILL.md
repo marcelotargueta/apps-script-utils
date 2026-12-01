@@ -114,6 +114,8 @@ O orquestrador nunca:
   do `README.md`;
 - decide regra, fonte ou camada: pergunta a quem pede;
 - escreve fora da pasta do projeto;
+- muda de pasta com `cd`: todo comando roda na raiz da fábrica, com a pasta do projeto como
+  argumento;
 - lê código de outro projeto;
 - envia algo para fora da máquina: `git push`, `clasp` ou qualquer acesso ao GAS ou à conta Google.
 
