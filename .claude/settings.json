@@ -5,9 +5,19 @@
     "allow": [
       "Bash(node construir/modulo.js build *)",
       "Bash(node construir/modulo.js fecha *)",
-      "Bash(node construir/modulo.js retoma *)"
+      "Bash(node construir/modulo.js retoma *)",
+      "PowerShell(node construir/modulo.js build *)",
+      "PowerShell(node construir/modulo.js fecha *)",
+      "PowerShell(node construir/modulo.js retoma *)"
     ],
-    "deny": ["Bash(git push *)", "Bash(clasp *)", "Bash(npx clasp *)"]
+    "deny": [
+      "Bash(git push *)",
+      "Bash(clasp *)",
+      "Bash(npx clasp *)",
+      "PowerShell(git push *)",
+      "PowerShell(clasp *)",
+      "PowerShell(npx clasp *)"
+    ]
   },
   "autoMemoryEnabled": false
 }
