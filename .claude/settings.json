@@ -12,11 +12,19 @@
     ],
     "deny": [
       "Bash(git push *)",
+      "Bash(git * push)",
+      "Bash(git * push *)",
       "Bash(clasp *)",
       "Bash(npx clasp *)",
+      "Bash(npm run push *)",
+      "Bash(npm run dev *)",
       "PowerShell(git push *)",
+      "PowerShell(git * push)",
+      "PowerShell(git * push *)",
       "PowerShell(clasp *)",
-      "PowerShell(npx clasp *)"
+      "PowerShell(npx clasp *)",
+      "PowerShell(npm run push *)",
+      "PowerShell(npm run dev *)"
     ]
   },
   "autoMemoryEnabled": false
