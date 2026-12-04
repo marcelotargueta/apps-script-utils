@@ -6,9 +6,11 @@
       "Bash(node construir/modulo.js build *)",
       "Bash(node construir/modulo.js fecha *)",
       "Bash(node construir/modulo.js retoma *)",
+      "Bash(node construir/modulo.js mostra *)",
       "PowerShell(node construir/modulo.js build *)",
       "PowerShell(node construir/modulo.js fecha *)",
-      "PowerShell(node construir/modulo.js retoma *)"
+      "PowerShell(node construir/modulo.js retoma *)",
+      "PowerShell(node construir/modulo.js mostra *)"
     ],
     "deny": [
       "Bash(git push *)",

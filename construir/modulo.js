@@ -1,21 +1,25 @@
 /*
  * File:           construir/modulo.js
- * Description:    Runs the three fixed commands of the autonomous build in a project folder: "build" runs the
+ * Description:    Runs the four fixed commands of the autonomous build in a project folder: "build" runs the
  *                 project build; "fecha" runs the build and, only if it passes, removes the .gitkeep of every
  *                 folder that already has other entries and commits every change with the given message;
- *                 "retoma" saves uncommitted changes in a stash and returns the folder to the last commit.
- * Description_pt: Roda os três comandos fixos da construção autônoma na pasta de um projeto: "build" roda o
+ *                 "retoma" saves uncommitted changes in a stash, lists the saved files and returns the folder to
+ *                 the last commit; "mostra" only reads: the state of the tree, the commits after a given commit
+ *                 and the diff of src/ since it.
+ * Description_pt: Roda os quatro comandos fixos da construção autônoma na pasta de um projeto: "build" roda o
  *                 build do projeto; "fecha" roda o build e, só se ele passar, apaga o .gitkeep de toda pasta que
  *                 já tem outro conteúdo e faz o commit de todas as mudanças com a mensagem dada; "retoma" guarda
- *                 num stash as mudanças sem commit e devolve a pasta ao último commit.
+ *                 num stash as mudanças sem commit, lista os arquivos guardados e devolve a pasta ao último
+ *                 commit; "mostra" só lê: o estado da árvore, os commits depois de um commit dado e o diff de
+ *                 src/ desde ele.
  */
 
 const { execSync, execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
-const COMMANDS = ["build", "fecha", "retoma"];
-const STASH_MESSAGE = "incomplete module saved by retoma";
+const COMMANDS = ["build", "fecha", "retoma", "mostra"];
+const STASH_MESSAGE = "uncommitted changes saved by retoma";
 const ROOT_SKIP = ["node_modules", ".git", "app"];
 
 function stop(code, detail) {
@@ -24,26 +28,33 @@ function stop(code, detail) {
 }
 
 function readArgs() {
-  const [command, projectDir, message] = process.argv.slice(2);
+  const [command, projectDir, value] = process.argv.slice(2);
   if (!COMMANDS.includes(command)) {
     stop(
       "INVALID_COMMAND",
-      'usage: build <project> | fecha <project> "<message>" | retoma <project>',
+      'usage: build <project> | fecha <project> "<message>" | retoma <project> | mostra <project> <commit>',
     );
   }
   if (!projectDir || !fs.existsSync(path.join(projectDir, "package.json"))) {
     stop("PROJECT_NOT_FOUND", `${projectDir} is not a project folder`);
   }
-  if (command === "fecha" && !message) {
+  if (command === "fecha" && !value) {
     stop("MISSING_MESSAGE", "fecha needs the commit message");
   }
-  return { command, projectDir, message };
+  if (command === "mostra" && !value) {
+    stop("MISSING_COMMIT", "mostra needs the commit to start from");
+  }
+  return { command, projectDir, value };
 }
 
 function git(projectDir, args) {
-  return execFileSync("git", args, { cwd: projectDir, stdio: "pipe" })
+  return execFileSync("git", args, {
+    cwd: projectDir,
+    stdio: "pipe",
+    maxBuffer: 64 * 1024 * 1024,
+  })
     .toString()
-    .trim();
+    .trimEnd();
 }
 
 function build(projectDir) {
@@ -86,9 +97,12 @@ function close(projectDir, message) {
 
 function resume(projectDir) {
   try {
-    if (git(projectDir, ["status", "--porcelain"])) {
+    const changed = changedFiles(projectDir);
+    if (changed.length > 0) {
       git(projectDir, ["stash", "push", "-u", "-m", STASH_MESSAGE]);
-      console.log("📦 Uncommitted changes saved: git stash list shows them");
+      console.log(
+        `📦 Saved to stash "${STASH_MESSAGE}": ${changed.join(", ")}`,
+      );
     }
     console.log(
       `✅ Clean at ${git(projectDir, ["log", "-1", "--format=%h %s"])}`,
@@ -96,6 +110,48 @@ function resume(projectDir) {
   } catch (error) {
     stop("GIT_FAILED", String(error.stderr || error.message).trim());
   }
+}
+
+function show(projectDir, since) {
+  try {
+    git(projectDir, ["rev-parse", "--verify", "--quiet", `${since}^{commit}`]);
+  } catch {
+    stop("INVALID_COMMIT", `${since} is not a commit of this project`);
+  }
+  try {
+    const changed = changedFiles(projectDir);
+    console.log(
+      changed.length > 0
+        ? `🌳 Tree with uncommitted changes: ${changed.join(", ")}`
+        : "🌳 Tree clean",
+    );
+    const commits = git(projectDir, [
+      "log",
+      "--reverse",
+      "--format=%h %s",
+      `${since}..HEAD`,
+    ]);
+    console.log(
+      commits
+        ? `📜 Commits after ${since}:\n${commits}`
+        : `📜 No commits after ${since}`,
+    );
+    const diff = git(projectDir, ["diff", since, "HEAD", "--", "src"]);
+    console.log(
+      diff
+        ? `🔍 Diff of src/ from ${since} to HEAD:\n${diff}`
+        : `🔍 No change in src/ from ${since} to HEAD`,
+    );
+  } catch (error) {
+    stop("GIT_FAILED", String(error.stderr || error.message).trim());
+  }
+}
+
+function changedFiles(projectDir) {
+  return git(projectDir, ["status", "--porcelain", "--untracked-files=all"])
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => line.slice(3).split(" -> ").pop());
 }
 
 function removeStaleGitkeeps(projectDir) {
@@ -116,7 +172,8 @@ function removeStaleGitkeeps(projectDir) {
   return removed;
 }
 
-const { command, projectDir, message } = readArgs();
+const { command, projectDir, value } = readArgs();
 if (command === "build") build(projectDir);
-else if (command === "fecha") close(projectDir, message);
-else resume(projectDir);
+else if (command === "fecha") close(projectDir, value);
+else if (command === "retoma") resume(projectDir);
+else show(projectDir, value);

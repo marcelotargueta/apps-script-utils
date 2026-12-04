@@ -74,6 +74,8 @@ O orquestrador nunca:
 - escreve fora da pasta do projeto;
 - muda de pasta com `cd`: todo comando roda na raiz da fábrica, com a pasta do projeto como
   argumento;
+- roda comando fora das quatro formas do `modulo.js` (`build`, `fecha`, `retoma` e `mostra`): o
+  estado do projeto vem do `PROGRESS`, dos arquivos e da saída do `modulo.js`;
 - lê código de outro projeto;
 - envia algo para fora da máquina: `git push`, `clasp` ou qualquer acesso ao GAS ou à conta Google.
 
