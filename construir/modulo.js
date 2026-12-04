@@ -2,16 +2,16 @@
  * File:           construir/modulo.js
  * Description:    Runs the four fixed commands of the autonomous build in a project folder: "build" runs the
  *                 project build; "fecha" runs the build and, only if it passes, removes the .gitkeep of every
- *                 folder that already has other entries and commits every change with the given message;
- *                 "retoma" saves uncommitted changes in a stash, lists the saved files and returns the folder to
- *                 the last commit; "mostra" only reads: the state of the tree, the commits after a given commit
- *                 and the diff of src/ since it.
+ *                 folder that already has other entries, formats the Markdown documents with the project's
+ *                 Prettier and commits every change with the given message; "retoma" saves uncommitted changes
+ *                 in a stash, lists the saved files and returns the folder to the last commit; "mostra" only
+ *                 reads: the state of the tree, the commits after a given commit and the diff of src/ since it.
  * Description_pt: Roda os quatro comandos fixos da construção autônoma na pasta de um projeto: "build" roda o
  *                 build do projeto; "fecha" roda o build e, só se ele passar, apaga o .gitkeep de toda pasta que
- *                 já tem outro conteúdo e faz o commit de todas as mudanças com a mensagem dada; "retoma" guarda
- *                 num stash as mudanças sem commit, lista os arquivos guardados e devolve a pasta ao último
- *                 commit; "mostra" só lê: o estado da árvore, os commits depois de um commit dado e o diff de
- *                 src/ desde ele.
+ *                 já tem outro conteúdo, formata os documentos Markdown com o Prettier do projeto e faz o commit
+ *                 de todas as mudanças com a mensagem dada; "retoma" guarda num stash as mudanças sem commit,
+ *                 lista os arquivos guardados e devolve a pasta ao último commit; "mostra" só lê: o estado da
+ *                 árvore, os commits depois de um commit dado e o diff de src/ desde ele.
  */
 
 const { execSync, execFileSync } = require("child_process");
@@ -21,6 +21,13 @@ const path = require("path");
 const COMMANDS = ["build", "fecha", "retoma", "mostra"];
 const STASH_MESSAGE = "uncommitted changes saved by retoma";
 const ROOT_SKIP = ["node_modules", ".git", "app"];
+const PRETTIER_BIN = path.join(
+  "node_modules",
+  "prettier",
+  "bin",
+  "prettier.cjs",
+);
+const DOC_PATTERNS = ["docs/**/*.md", "README.md"];
 
 function stop(code, detail) {
   console.error(`❌ ${code} — ${detail}`);
@@ -81,6 +88,7 @@ function close(projectDir, message) {
   } catch (error) {
     stop("CLEANUP_FAILED", String(error.message).trim());
   }
+  formatDocs(projectDir);
   try {
     git(projectDir, ["add", "-A"]);
     if (!git(projectDir, ["status", "--porcelain"])) {
@@ -92,6 +100,33 @@ function close(projectDir, message) {
     );
   } catch (error) {
     stop("GIT_FAILED", String(error.stderr || error.message).trim());
+  }
+}
+
+function formatDocs(projectDir) {
+  const prettier = path.join(projectDir, PRETTIER_BIN);
+  if (!fs.existsSync(prettier)) {
+    console.log(
+      "⚠️ Prettier is not installed in the project: documents not formatted",
+    );
+    return;
+  }
+  try {
+    execFileSync(
+      process.execPath,
+      [
+        prettier,
+        "--write",
+        "--log-level",
+        "warn",
+        "--no-error-on-unmatched-pattern",
+        ...DOC_PATTERNS,
+      ],
+      { cwd: projectDir, stdio: "pipe" },
+    );
+    console.log("🎨 Documents formatted with the project's Prettier");
+  } catch (error) {
+    stop("FORMAT_FAILED", String(error.stderr || error.message).trim());
   }
 }
 

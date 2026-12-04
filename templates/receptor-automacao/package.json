@@ -8,8 +8,9 @@
   },
   "devDependencies": {
     "@google/clasp": "3.4.1",
-    "@types/google-apps-script": "2.0.15",
+    "@types/google-apps-script": "2.0.18",
     "nodemon": "3.1.14",
+    "prettier": "3.10.2",
     "typescript": "7.0.2"
   }
 }
