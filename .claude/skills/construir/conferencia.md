@@ -19,9 +19,18 @@ Encerra com um resumo a quem pede:
 
 1. a pasta do projeto e os módulos prontos; com pedido de mudança, o que ela mudou em cada módulo;
 2. as marcações `PROJECT:` que sobraram, com o arquivo de cada uma;
-3. o que fica com quem pede, fora da automação: ligar o projeto ao GAS (o `scriptId` no
-   `.clasp.json`), enviar o código e implantar, preencher as Script Properties e instalar os
-   gatilhos, como o §5 descreve; com pedido de mudança, só o que ela exige.
+3. o que fica com quem pede, fora da automação, nesta ordem:
+   - ligar o projeto ao GAS (o `scriptId` no `.clasp.json`);
+   - com serviço avançado no plano: ligá-lo no editor do GAS, copiar o manifesto para
+     `src/appsscript.json` e fazer o commit `build: sync manifest from the GAS editor`;
+   - enviar o código (`npm run push`);
+   - implantar, só no WebApp e no Receptor (BACKEND §14.2);
+   - preencher as Script Properties e instalar os gatilhos, como o §5 descreve.
+
+   Com pedido de mudança, só o que ela exige.
+
+> porquê: o `npm run push` envia o manifesto do disco; enviado antes da cópia, ele desliga o serviço
+> que acabou de ser ligado no editor.
 
 ## Mensagens de commit
 

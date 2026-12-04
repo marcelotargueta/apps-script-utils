@@ -404,7 +404,8 @@ Apps Script; a pasta na nuvem é a pasta do projeto no Drive; o nome do pacote �
 
 ### 14.1 Manifesto
 
-- O `src/appsscript.json` nasce do template (Seção 15), igual nos três perfis.
+- O `src/appsscript.json` nasce do template (Seção 15): no WebApp e no Receptor, já com a
+  implantação da Seção 14.2; na Automação, sem ela.
 - A fonte do manifesto é o projeto no GAS: implantação, serviços avançados e escopos mudam no
   editor online e são copiados para `src/appsscript.json`. O Parceiro nunca edita o manifesto no
   disco.
@@ -413,6 +414,7 @@ Apps Script; a pasta na nuvem é a pasta do projeto no Drive; o nome do pacote �
 
 - WebApp e Receptor se implantam como Web App, executando como o desenvolvedor, com acesso para
   qualquer pessoa com o link.
+- A Automação não se implanta: o acionador roda o código enviado ao GAS.
 - Controle de acesso, quando existe, é feito pela aplicação e verificado no servidor (CORE §7.2).
 - A implantação fica registrada no `PROGRESS` §1 (Seção 17.1).
 
