@@ -333,7 +333,8 @@ static get <PROPERTY_NAME>(): string {
 
 - `Utils_Env` guarda só o que vem das Script Properties. Nome de fonte fica no `DAO_` dono
   (Seção 8.1); vocabulário de domínio, no `Utils_Domain` (Seção 9.1).
-- Os nomes das propriedades, nunca os valores, ficam no `PROGRESS` §5 (CORE §12).
+- O Parceiro escolhe o nome de cada propriedade pelo recurso ou pelo segredo que ela guarda. Os
+  nomes, nunca os valores, ficam no `PROGRESS` §5 (CORE §12).
 
 ## 11. Erro no GAS
 
