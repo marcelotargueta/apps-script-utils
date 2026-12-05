@@ -31,7 +31,7 @@ O contrato completo, gerado do código, está no `CONTRACT`.
 | Quando acontece | O que o consumidor faz |
 | --------------- | ---------------------- |
 
-<!-- PROJECT: one row per failure that reaches the consumer, the unexpected failure included -->
+<!-- PROJECT: one row per failure that reaches the consumer, the unexpected failure and the request outside the form included -->
 
 ## 5. Operação
 

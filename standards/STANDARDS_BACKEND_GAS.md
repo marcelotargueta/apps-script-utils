@@ -352,13 +352,17 @@ throw new Error("<ERROR_CODE>");
 
 - Do ponto de lançamento até a entrada, o código sobe sem ser trocado nem traduzido. Um `catch`
   fora do `Utils_Response` relança o mesmo erro; nunca lança outro código.
+- No Receptor, a requisição fora da forma do Recebe (Seção 17.1) é recusada inteira pelo
+  `Controller_`, com `INVALID_REQUEST`: corpo que não é JSON, campo que falta sem o Recebe dizer
+  que pode faltar ou campo de outro tipo.
 
-Cinco códigos são da arquitetura e existem em todo projeto que usa a peça que os lança:
+Seis códigos são da arquitetura e existem em todo projeto que usa a peça que os lança:
 
 | Código                    | Lançado por            | Chega ao consumidor |
 | ------------------------- | ---------------------- | ------------------- |
 | `UNEXPECTED_ERROR`        | `Utils_Response`       | Sim                 |
 | `LOCK_TIMEOUT`            | `DAO_` (Seção 8.3)     | Sim                 |
+| `INVALID_REQUEST`         | `Controller_`          | Sim                 |
 | `MISSING_REQUIRED_COLUMN` | `DAO_` (Seção 8.2)     | Não: fica no log    |
 | `MISSING_SOURCE`          | `DAO_` (Seção 8.2)     | Não: fica no log    |
 | `MISSING_SCRIPT_PROPERTY` | `Utils_Env` (Seção 10) | Não: fica no log    |
@@ -673,13 +677,13 @@ Devolve:
 
 - **Recebe:** os campos como o outro programa os manda, informados pelo desenvolvedor, nunca
   deduzidos. O tipo é o do valor como chega (texto, número, booleano, lista ou objeto); "Como
-  chega" traz os vazios e os formatos irregulares, como no §2. Campo que é objeto ou lista de
-  objetos ganha tabela própria, logo abaixo, com o nome do campo.
+  chega" traz os vazios e os formatos irregulares, como no §2, e se o campo pode faltar. Campo que
+  é objeto ou lista de objetos ganha tabela própria, logo abaixo, com o nome do campo.
 - **Devolve:** o que o `data` do envelope carrega no sucesso, com a descrição nos termos do
   CORE §11.3.
-- **Falhas:** uma linha por falha que chega ao consumidor, sempre com a falha inesperada, numa
-  tabela só para o §4. A linha não leva o código de erro, que sai do código-fonte (Seção 16); a
-  condição da falha é regra e fica no §3.
+- **Falhas:** uma linha por falha que chega ao consumidor, sempre com a falha inesperada e a
+  requisição fora da forma (Seção 11), numa tabela só para o §4. A linha não leva o código de erro,
+  que sai do código-fonte (Seção 16); a condição das demais falhas é regra e fica no §3.
 
 ### 17.2 Parte volátil
 
