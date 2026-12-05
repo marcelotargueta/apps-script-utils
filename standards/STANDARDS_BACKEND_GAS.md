@@ -83,11 +83,11 @@ estas, e nenhuma outra. O perfil é o declarado no `PROGRESS` §1; nunca se dedu
 | --------------------- | --------- | ------------- | -------------------------------------------------------- |
 | `doGet`               | WebApp    | `Server_Main` | A implantação de Web App, ao abrir a página              |
 | `public_<verbObject>` | WebApp    | `API_<Name>`  | O frontend, por RPC (Seção 6)                            |
-| `doPost`, `doGet`     | Receptor  | `Server_Main` | O outro programa, pelo método declarado no `CONTRACT` §6 |
+| `doPost`, `doGet`     | Receptor  | `Server_Main` | O outro programa, pelo método declarado no `PROGRESS` §4 |
 | `<verbObject>`        | Automação | `Server_Main` | Gatilho de tempo ou execução manual                      |
 
 - O WebApp sempre tem `doGet`. O Receptor tem a função de cada método HTTP declarado no
-  `CONTRACT` §6 (`doPost`, `doGet` ou as duas), e nenhuma além.
+  `PROGRESS` §4 (`doPost`, `doGet` ou as duas), e nenhuma além.
 - Arquivo `API_` só existe no WebApp.
 - A Automação não tem `doGet` nem `doPost`. Suas funções se chamam `<verbObject>`: camelCase,
   começando pelo verbo.
@@ -469,6 +469,9 @@ código, e só dele:
 | 7   | `ERROR CATALOG`     | Catálogo de erros      | Os `throw` do código e a lista do `Utils_Response` (Seção 11) |
 | 8   | `OPERATION RULES`   | Regras de operação     | Os `Controller_` e os locks dos `DAO_`                        |
 
+A última coluna do §7 do `CONTRACT.md` é a exceção: o que o consumidor faz sai da tabela de falhas
+do `PROGRESS` §4 (Seção 17.1).
+
 O template não traz o §8: quando ele se aplica (CORE §11.2), entra depois do §7, com o título desta
 tabela. É a parte opcional do template (CORE §15).
 
@@ -619,7 +622,7 @@ existe, cada linha confere com o lugar da última coluna; divergência é aponta
 | 1   | As pastas, as contas (informadas pelo desenvolvedor), a implantação, o manifesto (escopos e serviços avançados) e as camadas aprovadas (prefixo, pasta e recurso). Os dois nomes e o perfil vêm preenchidos da criação do projeto | Seções 5, 13 e 14 e o `src/appsscript.json` |
 | 2   | Uma subseção por fonte, na forma abaixo                                                                                                                                                                                           | Os `DAO_` (Seção 8)                         |
 | 3   | As regras de negócio, com papéis, matriz de permissão e vocabulário de domínio                                                                                                                                                    | Os `Controller_` e o `Utils_Domain`         |
-| 4   | Receptor: a remissão ao `CONTRACT`. Automação: cada função de gatilho e a sua agenda                                                                                                                                              | O `Server_Main`                             |
+| 4   | Receptor: as chamadas e as falhas, na forma abaixo. Automação: cada função de gatilho e a sua agenda                                                                                                                              | O `Server_Main` e `src/types/`              |
 | 5   | Os nomes das Script Properties e como cada gatilho é instalado                                                                                                                                                                    | O `Utils_Env` e o `Server_Main`             |
 
 No WebApp, o §4 é do Parceiro Frontend.
@@ -634,6 +637,44 @@ DAO dono: `DAO_<Name>` · Grão: <o que uma linha representa>
 | Coluna | Tipo bruto | Como chega |
 | ------ | ---------- | ---------- |
 ```
+
+No Receptor, o §4 tem esta forma: uma subseção por método HTTP (`doPost`, `doGet`) e a tabela de
+falhas no fim.
+
+```markdown
+## 4. Superfície de uso
+
+O contrato completo, gerado do código, está no `CONTRACT`.
+
+### <doPost ou doGet>
+
+<o que a chamada faz, numa frase>
+
+Recebe:
+
+| Campo | Tipo | Como chega |
+| ----- | ---- | ---------- |
+
+Devolve:
+
+| Campo | Tipo | Descrição |
+| ----- | ---- | --------- |
+
+### Falhas
+
+| Quando acontece | O que o consumidor faz |
+| --------------- | ---------------------- |
+```
+
+- **Recebe:** os campos como o outro programa os manda, informados pelo desenvolvedor, nunca
+  deduzidos. O tipo é o do valor como chega (texto, número, booleano, lista ou objeto); "Como
+  chega" traz os vazios e os formatos irregulares, como no §2. Campo que é objeto ou lista de
+  objetos ganha tabela própria, logo abaixo, com o nome do campo.
+- **Devolve:** o que o `data` do envelope carrega no sucesso, com a descrição nos termos do
+  CORE §11.3.
+- **Falhas:** uma linha por falha que chega ao consumidor, sempre com a falha inesperada, numa
+  tabela só para o §4. A linha não leva o código de erro, que sai do código-fonte (Seção 16); a
+  condição da falha é regra e fica no §3.
 
 ### 17.2 Parte volátil
 

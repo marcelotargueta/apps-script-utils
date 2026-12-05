@@ -394,7 +394,8 @@ Só o §1 e o §8 podem ser omitidos; os demais existem sempre e mantêm o núme
 1. Escreve o Parceiro Backend do projeto que expõe a superfície; o consumidor nunca edita.
 2. Nasce do template, com as seções numeradas.
 3. É preenchido de uma vez, quando o desenvolvedor declara a superfície fechada; nunca aos poucos.
-4. A fonte é o código, nunca a conversa.
+4. A fonte é o código, nunca a conversa; a coluna "o que o consumidor faz" do `CONTRACT.md` vem do
+   `PROGRESS` §4 (Seção 12).
 5. Mudança de superfície (função exposta, forma que atravessa a fronteira ou código de erro) →
    regeneração inteira, do código, sobre o template. Nunca remendo.
 6. Cada geração é um commit do tipo `docs` (Seção 14).
@@ -414,7 +415,7 @@ designa seção do artefato; `Seção N`, deste Standard.
 | 1   | Identidade               | Os dois nomes (Seção 4), o perfil (Seção 9), pastas, contas, implantação, manifesto e camadas de acesso aprovadas (Seção 7.3)                                                             |
 | 2   | Fontes e modelo de dados | Fontes (abas, tabelas, views), grão (o que uma linha representa), campos com o tipo bruto (como o valor está gravado na fonte) e como o dado chega de fato (vazios, formatos irregulares) |
 | 3   | Regras de negócio        | Inclui papéis, matriz de permissão e vocabulário de domínio                                                                                                                               |
-| 4   | Superfície de uso        | Telas (WebApp), remissão ao `CONTRACT` (Receptor) ou gatilhos e agendas (Automação)                                                                                                       |
+| 4   | Superfície de uso        | Telas (WebApp), chamadas expostas (request e resposta) e falhas que chegam ao consumidor, com o que ele faz em cada uma (Receptor) ou gatilhos e agendas (Automação)                      |
 | 5   | Operação                 | Testar, implantar, configurar (nomes das propriedades de configuração, nunca os valores), agendar                                                                                         |
 |     | **Parte volátil**        | **Onde o projeto está**                                                                                                                                                                   |
 | 6   | Estado                   | O que funciona hoje, por módulo (camada, tela ou fluxo); nunca a lista de arquivos                                                                                                        |

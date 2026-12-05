@@ -22,11 +22,20 @@
 
 ## 4. Superfície de uso
 
-<!-- PROJECT: Receptor, the reference to the CONTRACT; Automation, each trigger function and its schedule -->
+O contrato completo, gerado do código, está no `CONTRACT`.
+
+<!-- PROJECT: one subsection per HTTP method the receiver accepts, with what the call does, what it receives and what it returns -->
+
+### Falhas
+
+| Quando acontece | O que o consumidor faz |
+| --------------- | ---------------------- |
+
+<!-- PROJECT: one row per failure that reaches the consumer, the unexpected failure included -->
 
 ## 5. Operação
 
-<!-- PROJECT: how to test, deploy and configure (Script Property names, never values); Automation, how each trigger is installed -->
+<!-- PROJECT: how to test, deploy and configure (Script Property names, never values) -->
 
 ## 6. Estado
 
