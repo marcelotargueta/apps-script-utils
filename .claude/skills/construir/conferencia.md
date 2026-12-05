@@ -4,17 +4,21 @@
 
 1. Confere o projeto contra os Standards: cada arquivo na pasta do seu prefixo (BACKEND §4 e §5),
    cada arquivo de código com o cabeçalho do CORE §6.5 e o diff de
-   `node construir/modulo.js mostra <pasta do projeto>`: cada regra do §3 no código e cada camada
-   no seu papel (BACKEND §7 e §8).
+   `node construir/modulo.js mostra <pasta do projeto>`: cada regra do §3 e, no Receptor, cada
+   chamada e cada falha do §4 no código, e cada camada no seu papel (BACKEND §7 e §8).
 2. Divergência: relata a quem pede o arquivo e a regra que ele contraria, e encerra; a correção
    volta como pedido de mudança (`/construir <nome de máquina> <correção>`).
-3. Sem divergência, escreve a partir do código, na forma do BACKEND §17.1, cada parte do
-   `PROGRESS` que ainda tem `PROJECT:` ou está diferente do código:
-   - a implantação e o manifesto do §1, pelo perfil (BACKEND §14.2) e pelo `src/appsscript.json`,
-     com o serviço avançado que o plano exige;
-   - o §5, pelo `Utils_Env` e pelo `Server_Main`.
+3. Sem divergência, escreve a partir do código, nesta ordem, cada parte que ainda tem `PROJECT:` ou
+   está diferente do código:
+   - a implantação e o manifesto do §1 do `PROGRESS`, pelo perfil (BACKEND §14.2) e pelo
+     `src/appsscript.json`, com o serviço avançado que o plano exige;
+   - o §5 do `PROGRESS`, pelo `Utils_Env` e pelo `Server_Main`;
+   - no Receptor, o `docs/CONTRACT.md`, pelo código e pelo §4 do `PROGRESS`, regenerado inteiro
+     sobre `templates/receptor/docs/CONTRACT.md`, com o nome de máquina no lugar de
+     `{{MACHINE_NAME}}` (CORE §11.4).
 
-   Para cada parte, mostra a quem pede, espera a aprovação e fecha com a mensagem da tabela abaixo.
+   As partes do `PROGRESS` seguem a forma do BACKEND §17.1; o `CONTRACT`, a do BACKEND §16. Para
+   cada parte, mostra a quem pede, espera a aprovação e fecha com a mensagem da tabela abaixo.
 
 4. Segue para a entrega.
 
@@ -49,3 +53,5 @@ Encerra com um resumo a quem pede:
 | §1, implantação e manifesto | Diferente do código | `docs: update identity`                |
 | §5                          | Com `PROJECT:`      | `docs: record operation`               |
 | §5                          | Diferente do código | `docs: update operation`               |
+| `CONTRACT`                  | Com `PROJECT:`      | `docs: record contract`                |
+| `CONTRACT`                  | Diferente do código | `docs: regenerate contract`            |
