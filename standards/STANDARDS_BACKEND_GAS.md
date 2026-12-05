@@ -270,6 +270,7 @@ O valor bruto sai convertido assim, e de nenhuma outra forma. Esta tabela é a f
 - Data se converte no fuso do script (Seção 7.1), nunca em UTC.
 - Vazio sai vazio: o `DAO_` nunca inventa valor substituto.
 - Número sai cru: máscara, zero à esquerda e rótulo são da tela ou do `Controller_`.
+- Fonte ausente (aba, tabela ou view que o `DAO_` dono não encontra) lança `MISSING_SOURCE`.
 - Coluna obrigatória ausente da fonte lança `MISSING_REQUIRED_COLUMN`; o `DAO_` declara quais
   colunas são obrigatórias.
 
@@ -352,13 +353,14 @@ throw new Error("<ERROR_CODE>");
 - Do ponto de lançamento até a entrada, o código sobe sem ser trocado nem traduzido. Um `catch`
   fora do `Utils_Response` relança o mesmo erro; nunca lança outro código.
 
-Quatro códigos são da arquitetura e existem em todo projeto que usa a peça que os lança:
+Cinco códigos são da arquitetura e existem em todo projeto que usa a peça que os lança:
 
 | Código                    | Lançado por            | Chega ao consumidor |
 | ------------------------- | ---------------------- | ------------------- |
 | `UNEXPECTED_ERROR`        | `Utils_Response`       | Sim                 |
 | `LOCK_TIMEOUT`            | `DAO_` (Seção 8.3)     | Sim                 |
 | `MISSING_REQUIRED_COLUMN` | `DAO_` (Seção 8.2)     | Não: fica no log    |
+| `MISSING_SOURCE`          | `DAO_` (Seção 8.2)     | Não: fica no log    |
 | `MISSING_SCRIPT_PROPERTY` | `Utils_Env` (Seção 10) | Não: fica no log    |
 
 ### 11.1 `Utils_Response`
