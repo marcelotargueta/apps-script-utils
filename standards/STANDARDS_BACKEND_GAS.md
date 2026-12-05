@@ -637,8 +637,12 @@ DAO dono: `DAO_<Name>` · Grão: <o que uma linha representa>
 
 ### 17.2 Parte volátil
 
-Nas subseções `Backend` (CORE §12.4), o módulo é um destes, e nenhum outro:
+Nas subseções `Backend` (CORE §12.4), o módulo é um destes, e nenhum outro, com o `Infra` primeiro:
 
-- `Infra`: o `Server_Main`, os `Utils_`, o `index.d.ts` e os arquivos de config e build;
-- `Acesso`: os `DAO_`, os `Storage_`, os `Mail_` e os arquivos de camada aprovada;
-- um domínio, com o `<Name>` dos seus arquivos `API_`, `Controller_` e `Types_` (Seção 5).
+- `Infra`: os `Utils_`, o `index.d.ts`, os arquivos de config e build e o `Server_Main`, menos as
+  funções que chamam um domínio;
+- um domínio, com o `<Name>` dos seus `API_`, `Controller_` e `Types_` (Seção 5): esses arquivos,
+  as camadas de acesso que ele usa (`DAO_`, `Storage_`, `Mail_` e camada aprovada) e as funções do
+  `Server_Main` que o chamam.
+
+Camada de acesso usada por mais de um domínio pertence ao primeiro que a usa.

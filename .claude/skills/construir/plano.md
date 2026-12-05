@@ -1,6 +1,6 @@
 # Plano
 
-1. Monta a lista de módulos do BACKEND §17.2: `Infra`, `Acesso` e um módulo por domínio, nesta
+1. Monta a lista de módulos do BACKEND §17.2: o `Infra` e um módulo por domínio, nesta
    ordem. Recurso externo que nenhuma camada do BACKEND cobre: propõe a camada nova a quem pede
    (CORE §7.3); ela só entra no plano aprovada.
 2. Mostra a lista a quem pede, com os arquivos que cada módulo vai ter, nomeados pelas regras do
