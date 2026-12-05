@@ -71,6 +71,8 @@ O orquestrador nunca:
 - escreve código: no projeto, escreve só documentação, o `docs/PROGRESS.md` e a frase de abertura
   do `README.md`;
 - decide regra, fonte ou camada: pergunta a quem pede;
+- grava no `PROGRESS` texto que quem pede não viu e não aprovou: a resposta a uma pergunta decide a
+  pergunta, não aprova o texto que sai dela;
 - escreve fora da pasta do projeto;
 - muda de pasta com `cd`: todo comando roda na raiz da fábrica, com a pasta do projeto como
   argumento;

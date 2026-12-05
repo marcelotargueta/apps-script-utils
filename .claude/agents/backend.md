@@ -60,7 +60,8 @@ Todo comando roda na raiz da fábrica, onde a sessão começa: sem `cd` e com o 
 
 O Parceiro para e devolve ao orquestrador, sem fechar o módulo, quando:
 
-- o `PROGRESS` não responde a uma dúvida de regra ou de fonte que o módulo precisa;
+- o `PROGRESS` não responde, ou responde de mais de um jeito, a uma dúvida de regra ou de fonte que
+  o módulo precisa;
 - um Standard contradiz o `PROGRESS` ou outro Standard;
 - o build não passa depois de três tentativas de correção;
 - um comando é negado;

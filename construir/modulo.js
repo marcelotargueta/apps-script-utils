@@ -5,13 +5,15 @@
  *                 folder that already has other entries, formats the Markdown documents with the project's
  *                 Prettier and commits every change with the given message; "retoma" saves uncommitted changes
  *                 in a stash, lists the saved files and returns the folder to the last commit; "mostra" only
- *                 reads: the state of the tree, the commits after a given commit and the diff of src/ since it.
+ *                 reads: the state of the tree, the commits after a given commit, or after the last plan commit
+ *                 when none is given, and the diff of src/ since it.
  * Description_pt: Roda os quatro comandos fixos da construção autônoma na pasta de um projeto: "build" roda o
  *                 build do projeto; "fecha" roda o build e, só se ele passar, apaga o .gitkeep de toda pasta que
  *                 já tem outro conteúdo, formata os documentos Markdown com o Prettier do projeto e faz o commit
  *                 de todas as mudanças com a mensagem dada; "retoma" guarda num stash as mudanças sem commit,
  *                 lista os arquivos guardados e devolve a pasta ao último commit; "mostra" só lê: o estado da
- *                 árvore, os commits depois de um commit dado e o diff de src/ desde ele.
+ *                 árvore, os commits depois de um commit dado, ou do último commit de plano quando nenhum é
+ *                 dado, e o diff de src/ desde ele.
  */
 
 const { execSync, execFileSync } = require("child_process");
@@ -20,6 +22,7 @@ const path = require("path");
 
 const COMMANDS = ["build", "fecha", "retoma", "mostra"];
 const STASH_MESSAGE = "uncommitted changes saved by retoma";
+const PLAN_COMMIT_PATTERN = "^docs: record (build|change) plan$";
 const ROOT_SKIP = ["node_modules", ".git", "app"];
 const PRETTIER_BIN = path.join(
   "node_modules",
@@ -39,7 +42,7 @@ function readArgs() {
   if (!COMMANDS.includes(command)) {
     stop(
       "INVALID_COMMAND",
-      'usage: build <project> | fecha <project> "<message>" | retoma <project> | mostra <project> <commit>',
+      'usage: build <project> | fecha <project> "<message>" | retoma <project> | mostra <project> [commit]',
     );
   }
   if (!projectDir || !fs.existsSync(path.join(projectDir, "package.json"))) {
@@ -47,9 +50,6 @@ function readArgs() {
   }
   if (command === "fecha" && !value) {
     stop("MISSING_MESSAGE", "fecha needs the commit message");
-  }
-  if (command === "mostra" && !value) {
-    stop("MISSING_COMMIT", "mostra needs the commit to start from");
   }
   return { command, projectDir, value };
 }
@@ -147,7 +147,8 @@ function resume(projectDir) {
   }
 }
 
-function show(projectDir, since) {
+function show(projectDir, given) {
+  const since = given || lastPlanCommit(projectDir);
   try {
     git(projectDir, ["rev-parse", "--verify", "--quiet", `${since}^{commit}`]);
   } catch {
@@ -180,6 +181,25 @@ function show(projectDir, since) {
   } catch (error) {
     stop("GIT_FAILED", String(error.stderr || error.message).trim());
   }
+}
+
+function lastPlanCommit(projectDir) {
+  let plan = "";
+  try {
+    plan = git(projectDir, [
+      "log",
+      "-1",
+      "--format=%h %s",
+      "-E",
+      `--grep=${PLAN_COMMIT_PATTERN}`,
+    ]);
+  } catch (error) {
+    stop("GIT_FAILED", String(error.stderr || error.message).trim());
+  }
+  if (!plan)
+    stop("NO_PLAN_COMMIT", "no build or change plan commit in this project");
+  console.log(`📍 From the last plan commit: ${plan}`);
+  return plan.split(" ")[0];
 }
 
 function changedFiles(projectDir) {

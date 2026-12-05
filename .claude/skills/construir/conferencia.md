@@ -2,9 +2,12 @@
 
 ## Conferência
 
-1. Confere o projeto contra os Standards: cada arquivo na pasta do seu prefixo (BACKEND §4 e §5) e
-   cada arquivo de código com o cabeçalho do CORE §6.5.
-2. Divergência: relata a quem pede o arquivo e a regra que ele contraria, e espera.
+1. Confere o projeto contra os Standards: cada arquivo na pasta do seu prefixo (BACKEND §4 e §5),
+   cada arquivo de código com o cabeçalho do CORE §6.5 e o diff de
+   `node construir/modulo.js mostra <pasta do projeto>`: cada regra do §3 no código e cada camada
+   no seu papel (BACKEND §7 e §8).
+2. Divergência: relata a quem pede o arquivo e a regra que ele contraria, e encerra; a correção
+   volta como pedido de mudança (`/construir <nome de máquina> <correção>`).
 3. Sem divergência, escreve a partir do código, na forma do BACKEND §17.1, cada parte do
    `PROGRESS` que ainda tem `PROJECT:` ou está diferente do código:
    - a implantação e o manifesto do §1, pelo perfil (BACKEND §14.2) e pelo `src/appsscript.json`,
@@ -15,8 +18,9 @@
 
 4. Segue para a entrega.
 
-> porquê: o build confere que o código compila, não que cada arquivo está no lugar; a conferência
-> pega o arquivo certo na pasta errada.
+> porquê: o build confere que o código compila, não que ele segue os Standards; a conferência pega o
+> arquivo na pasta errada e a regra na camada errada. A correção volta como pedido de mudança para
+> passar pelo plano aprovado.
 
 ## Entrega
 
