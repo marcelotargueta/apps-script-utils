@@ -2,11 +2,12 @@
 
 1. Monta a lista de módulos do BACKEND §17.2: `Infra`, `Acesso` e um módulo por domínio, nesta
    ordem. Recurso externo que nenhuma camada do BACKEND cobre: propõe a camada nova a quem pede
-   (CORE §7.3); ela só entra no plano aprovada, e fica registrada no §1.
+   (CORE §7.3); ela só entra no plano aprovada.
 2. Mostra a lista a quem pede, com os arquivos que cada módulo vai ter, nomeados pelas regras do
-   BACKEND, e espera a aprovação.
-3. Grava as subseções `Backend` do §6 ao §8 (CORE §12.4): todos os módulos `não iniciado`, o §7
-   com "nenhum" e o §8 apontando o primeiro módulo. Fecha com
+   BACKEND, e as camadas de acesso que eles usam; espera a aprovação.
+3. Grava, no lugar da marcação das camadas aprovadas do §1, cada camada que o plano usa, com
+   prefixo, pasta e recurso (BACKEND §17.1). Grava as subseções `Backend` do §6 ao §8 (CORE §12.4):
+   todos os módulos `não iniciado`, o §7 com "nenhum" e o §8 apontando o primeiro módulo. Fecha com
    `node construir/modulo.js fecha <pasta do projeto> "<mensagem>"`, com a mensagem da tabela
    abaixo.
 4. Volta ao roteador.
@@ -16,7 +17,6 @@
 
 ## Mensagens de commit
 
-| Momento     | Parte do projeto | Mensagem                  |
-| ----------- | ---------------- | ------------------------- |
-| Camada nova | §1               | `docs: update identity`   |
-| Plano       | §6 a §8          | `docs: record build plan` |
+| Parte do projeto                 | Mensagem                  |
+| -------------------------------- | ------------------------- |
+| §1, camadas aprovadas, e §6 a §8 | `docs: record build plan` |

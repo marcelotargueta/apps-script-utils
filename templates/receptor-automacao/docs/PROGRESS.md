@@ -6,7 +6,11 @@
 - Nome de máquina: {{MACHINE_NAME}}
 - Perfil: {{PROFILE}}
 
-<!-- PROJECT: folders, accounts, deployment, manifest and approved access layers -->
+<!-- PROJECT: folders and accounts -->
+
+<!-- PROJECT: approved access layers -->
+
+<!-- PROJECT: deployment and manifest -->
 
 ## 2. Fontes e modelo de dados
 

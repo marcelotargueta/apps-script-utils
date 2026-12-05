@@ -44,13 +44,13 @@ que está fora.
 Na forma, escolhe a primeira linha da tabela que descreve o projeto e segue pelo arquivo da fase,
 lido inteiro.
 
-| Estado do projeto                                                  | Fase                                          |
-| ------------------------------------------------------------------ | --------------------------------------------- |
-| §2 a §4 ou a frase de abertura do `README.md` ainda com `PROJECT:` | [Portão de regras e fontes](portao.md)        |
-| §6 sem módulos                                                     | [Plano](plano.md)                             |
-| Módulo que não está `pronto`                                       | [Construção](construcao.md)                   |
-| Todos os módulos `pronto`, com pedido de mudança                   | [Mudança](mudanca.md)                         |
-| Todos os módulos `pronto`                                          | [Conferência final e entrega](conferencia.md) |
+| Estado do projeto                                                                         | Fase                                          |
+| ----------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Pastas e contas do §1, §2 a §4 ou a frase de abertura do `README.md` ainda com `PROJECT:` | [Portão de regras e fontes](portao.md)        |
+| §6 sem módulos                                                                            | [Plano](plano.md)                             |
+| Módulo que não está `pronto`                                                              | [Construção](construcao.md)                   |
+| Todos os módulos `pronto`, com pedido de mudança                                          | [Mudança](mudanca.md)                         |
+| Todos os módulos `pronto`                                                                 | [Conferência final e entrega](conferencia.md) |
 
 Cada fase termina voltando a este roteador; a entrega encerra a skill.
 
