@@ -14,10 +14,12 @@
 
 <!-- PROJECT: the authentication, by field name and never by value; with none, say there is none -->
 
+<!-- PROJECT: how the request of each accepted HTTP method arrives, in one sentence: doPost, JSON in the body; doGet, URL parameters, always as text -->
+
 - A URL é a da implantação do Web App, terminada em `/exec`.
 - O GAS responde com redirecionamento, que o consumidor segue.
 - O status HTTP é sempre 200: sucesso e falha se distinguem só pelo envelope.
-- Requisição e resposta vão em JSON.
+- A resposta vai em JSON.
 - Resposta que não é JSON é falha da plataforma, e o consumidor a trata como `UNEXPECTED_ERROR`.
 
 ## 2. Envelope

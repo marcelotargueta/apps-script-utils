@@ -604,7 +604,9 @@ type <VerbObject>ErrorCode = CommonErrorCode | "<RESPONSE_ERROR_CODE>";
   - a URL é a da implantação, terminada em `/exec`;
   - o GAS responde com redirecionamento, que o consumidor segue;
   - o status HTTP é sempre 200: sucesso e falha se distinguem só pelo envelope;
-  - requisição e resposta vão em JSON;
+  - a requisição de cada método que o Receptor tem: no `doPost`, JSON no corpo; no `doGet`,
+    parâmetros da URL, sempre como texto;
+  - a resposta vai em JSON;
   - resposta que não é JSON é falha da plataforma, e o consumidor a trata como `UNEXPECTED_ERROR`.
 
 ## 17. PROGRESS no backend
