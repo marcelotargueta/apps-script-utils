@@ -3,7 +3,8 @@
 Escreve no papel do Parceiro Backend, na forma do BACKEND §17.1. Preenche, nesta ordem, as partes do
 `PROGRESS` que ainda têm `PROJECT:`: as pastas e as contas do §1, o §2 (fontes e modelo de dados), o
 §3 (regras de negócio) e o §4 (superfície de uso), com o conteúdo que o CORE §12.1 define para cada
-uma. Pasta entra pelo caminho, nunca pelo ID. Para cada parte:
+uma. Pasta entra pelo caminho, nunca pelo ID; a pasta local e a da nuvem têm o nome de máquina
+(CORE §4), e outro nome é apontado a quem pede, que decide (CORE §1). Para cada parte:
 
 1. Pergunta a quem pede, uma pergunta por vez, até a parte ficar completa. Cada fonte vem com o uso
    (lê ou grava) e a estrutura: os cabeçalhos ou o esquema, colados por quem pede, nunca deduzidos.
