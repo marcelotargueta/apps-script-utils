@@ -1,0 +1,26 @@
+<!--
+  File:           src/frontend/pages/Page_Index.html
+  Description:    Root page of the app: opens the document and composes the shell and the scripts.
+  Description_pt: Página raiz da aplicação: abre o documento e compõe a casca e os scripts.
+-->
+<!DOCTYPE html>
+<!-- PROJECT: utility classes of the html element -->
+<html lang="pt-BR" class="">
+
+<head>
+    <?!= include("Component_HeadSetup") ?>
+</head>
+<!-- PROJECT: utility classes of the body -->
+
+<body class="">
+    <!-- PROJECT: Component_ includes of this app, with the elements that receive them and their layout classes -->
+
+    <?!= include("Store_App", props) ?>
+    <?!= include("Service_RPC") ?>
+    <!-- PROJECT: Service_<Name> includes of this app -->
+    <?!= include("UI_ErrorCatalog") ?>
+    <!-- PROJECT: UI_<Name> includes of this app -->
+    <?!= include("UI_Init") ?>
+</body>
+
+</html>
