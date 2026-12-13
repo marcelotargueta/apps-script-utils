@@ -6,7 +6,7 @@
 ![Claude](https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=claude&logoColor=white)
 
 Regras, instruções e arquivos modelo para criar e manter projetos Google Apps Script em
-TypeScript, construídos por Parceiros de IA.
+TypeScript, em parceria com IA.
 
 ---
 
